@@ -1,4 +1,3 @@
-
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
@@ -24,7 +23,8 @@ const protect = async (req, res, next) => {
         );
 
         // Step 4: Find the user in database
-        const user = await User.findById(decoded.userId);
+        const userId = decoded.id || decoded.userId;
+        const user = await User.findById(userId);
 
         if (!user || !user.isActive) {
             return res.status(401).json({

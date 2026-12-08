@@ -927,6 +927,39 @@ const getMe = async (req, res) => {
     }
 };
 
+// ========================================
+// GET ALL USERS (SUPER ADMIN SEARCH)
+// ========================================
+
+const getAllUsers = async (req, res) => {
+    try {
+        const { search = "" } = req.query;
+        const query = search.trim()
+            ? {
+                  $or: [
+                      { name: { $regex: search.trim(), $options: "i" } },
+                      { email: { $regex: search.trim(), $options: "i" } }
+                  ]
+              }
+            : {};
+
+        const users = await User.find(query)
+            .select("name email role isActive isEmailVerified createdAt")
+            .sort({ createdAt: -1 })
+            .limit(30);
+
+        return res.status(200).json({
+            success: true,
+            users
+        });
+    } catch (error) {
+        console.error("Get All Users Error:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Server error while fetching users"
+        });
+    }
+};
 
 // ========================================
 // UPDATE USER ROLE
@@ -935,7 +968,7 @@ const getMe = async (req, res) => {
 const updateUserRole = async (req, res) => {
     try {
         const { role } = req.body;
-        const { id } = req.params;
+        const { userId } = req.params;
 
         const allowedRoles = [
             "student",
@@ -951,7 +984,14 @@ const updateUserRole = async (req, res) => {
             });
         }
 
-        const user = await User.findById(id);
+        if (!userId || !userId.match(/^[0-9a-fA-F]{24}$/)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid user ID format"
+            });
+        }
+
+        const user = await User.findById(userId);
 
         if (!user) {
             return res.status(404).json({
@@ -1006,5 +1046,7 @@ module.exports = {
     resetPassword,
     googleLogin,
     getMe,
+    getAllUsers,
     updateUserRole
+    
 };

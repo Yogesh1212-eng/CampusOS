@@ -11,48 +11,28 @@ const {
     resetPassword,
     googleLogin,
     getMe,
+    getAllUsers,
     updateUserRole
 } = require("../controllers/authController");
 
-
 const { protect } = require("../middleware/authMiddleware");
-
 const authorizeRoles = require("../middleware/authorizeRoles");
 
-// POST /api/auth/register
+// Public Auth Routes
 router.post("/register", registerUser);
 router.post("/login", loginUser);
 router.post("/google", googleLogin);
+
+// Protected User Route
 router.get("/me", protect, getMe);
 
-// Temporary Admin-only testing route
+// Super Admin User & Role Management
 router.get(
-    "/admin-test",
-    protect,
-    authorizeRoles("admin", "super_admin"),
-    (req, res) => {
-        res.status(200).json({
-            success: true,
-            message: "Admin access granted",
-            user: req.user
-        });
-    }
-);
-
-
-router.get(
-    "/super-admin-test",
+    "/users",
     protect,
     authorizeRoles("super_admin"),
-    (req, res) => {
-        res.status(200).json({
-            success: true,
-            message: "Super Admin access granted",
-            user: req.user
-        });
-    }
+    getAllUsers
 );
-
 
 router.patch(
     "/users/:userId/role",
@@ -61,12 +41,10 @@ router.patch(
     updateUserRole
 );
 
-
+// OTP & Password Reset Routes
 router.post("/send-otp", otpRateLimiter, sendVerificationOTP);
 router.post("/verify-otp", otpRateLimiter, verifyEmailOTP);
-
 router.post("/forgot-password", otpRateLimiter, forgotPassword);
 router.post("/reset-password", otpRateLimiter, resetPassword);
-
 
 module.exports = router;
