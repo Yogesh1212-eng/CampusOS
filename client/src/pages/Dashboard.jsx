@@ -1,4 +1,6 @@
 import { useAuth } from "../context/AuthContext";
+import TiltCard from "../components/TiltCard";
+import SuperAdminRoleManager from "../components/SuperAdminRoleManager";
 import {
   Users,
   Calendar,
@@ -15,7 +17,8 @@ import {
 const roleConfigs = {
   student: {
     badge: "Student Portal",
-    subtitle: "Explore clubs, register for campus events, and access study notes.",
+    subtitle:
+      "Explore BBDNIIT clubs, register for events with QR passes, and download academic notes.",
     cards: [
       { title: "Explore Clubs", desc: "Browse active BBDNIIT societies", icon: Users, tone: "blue" },
       { title: "Upcoming Events", desc: "Register & view your QR passes", icon: Calendar, tone: "red" },
@@ -27,7 +30,8 @@ const roleConfigs = {
   },
   faculty: {
     badge: "Faculty Hub",
-    subtitle: "Upload academic resources, manage notes, and share department updates.",
+    subtitle:
+      "Upload subject-wise study materials, share syllabus updates, and highlight student achievements.",
     cards: [
       { title: "Upload Study Notes", desc: "Share PDFs by subject & semester", icon: BookOpen, tone: "blue" },
       { title: "Academic Updates", desc: "Post syllabus & exam updates", icon: FileText, tone: "red" },
@@ -37,7 +41,8 @@ const roleConfigs = {
   },
   club_admin: {
     badge: "Club Admin Console",
-    subtitle: "Manage your assigned club profile, host events, and scan QR tickets.",
+    subtitle:
+      "Manage your assigned club profile, host events, and scan student QR entry tickets.",
     cards: [
       { title: "My Assigned Club", desc: "Edit club info, team & gallery", icon: Users, tone: "red" },
       { title: "Manage Events", desc: "Create & update club events", icon: Calendar, tone: "blue" },
@@ -47,7 +52,8 @@ const roleConfigs = {
   },
   admin: {
     badge: "Admin Operations",
-    subtitle: "Publish official notices, verify achievements, and moderate portal content.",
+    subtitle:
+      "Publish official notices, verify achievements, and moderate portal content.",
     cards: [
       { title: "Notices & Circulars", desc: "Publish & pin official notices", icon: Bell, tone: "red" },
       { title: "Achievement Wall", desc: "Verify & publish submissions", icon: Award, tone: "blue" },
@@ -57,12 +63,13 @@ const roleConfigs = {
   },
   super_admin: {
     badge: "Super Admin Authority",
-    subtitle: "Full system governance, user role management, and portal administration.",
+    subtitle:
+      "Full system governance: assign Faculty, Club Admin, or Admin roles and manage campus operations.",
     cards: [
-      { title: "User & Role Control", desc: "Assign Club Admin, Faculty & Admin roles", icon: Shield, tone: "red" },
       { title: "Club Directory Control", desc: "Create clubs & assign Club Admins", icon: Users, tone: "blue" },
       { title: "Event Oversight", desc: "Full control over all campus events", icon: Calendar, tone: "red" },
-      { title: "Portal Policies & Notices", desc: "System-wide announcements & rules", icon: Bell, tone: "blue" },
+      { title: "Notices & Circulars", desc: "Publish system-wide announcements", icon: Bell, tone: "blue" },
+      { title: "Portal Policies", desc: "Configure BBDNIIT rules & guidelines", icon: Shield, tone: "red" },
     ],
   },
 };
@@ -72,51 +79,63 @@ const Dashboard = () => {
   const config = roleConfigs[user?.role] || roleConfigs.student;
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-10">
-      <div className="glass-card-cream rounded-3xl p-7 mb-8 animate-fade-up flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8 sm:py-10">
+      {/* Header Banner */}
+      <div className="glass-panel-3d rounded-3xl p-6 sm:p-8 mb-8 animate-fade-up flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#e11d38]/12 text-[#e11d38] border border-[#e11d38]/25 mb-2">
+          <span className="inline-block px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#f41f4e]/12 text-[#f41f4e] border border-[#f41f4e]/25 mb-2">
             {config.badge}
           </span>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-[#1a1d24]">
-            Welcome, <span className="text-[#1e3a6e]">{user?.name}</span>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">
+            Welcome, <span className="text-[#1d63ff]">{user?.name}</span>
           </h1>
-          <p className="text-sm text-[#525866] mt-1">{config.subtitle}</p>
+          <p className="text-xs sm:text-sm text-[#475569] mt-1">
+            {config.subtitle}
+          </p>
         </div>
 
-        <div className="glass-card-blue px-4 py-3 rounded-2xl text-xs">
-          <p className="text-[#525866]">Signed in as</p>
-          <p className="font-bold text-[#1e3a6e] text-sm">{user?.email}</p>
+        <div className="glass-card-blue px-4 py-3 rounded-2xl text-xs shrink-0">
+          <p className="text-[#475569] font-medium">Signed in as</p>
+          <p className="font-extrabold text-[#1d63ff] text-sm break-all">
+            {user?.email}
+          </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Role Action Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {config.cards.map((card, idx) => {
           const Icon = card.icon;
           const isRed = card.tone === "red";
           return (
-            <div
+            <TiltCard
               key={card.title}
+              glowColor={card.tone}
               style={{ animationDelay: `${idx * 70}ms` }}
               className={`${
                 isRed ? "glass-card-red" : "glass-card-blue"
               } rounded-2xl p-6 animate-fade-up cursor-pointer`}
             >
               <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 ${
+                className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 text-white shadow-lg ${
                   isRed
-                    ? "bg-[#e11d38]/12 text-[#e11d38]"
-                    : "bg-[#1e3a6e]/12 text-[#1e3a6e]"
+                    ? "bg-gradient-to-br from-[#ff3b6b] to-[#f41f4e] shadow-[#f41f4e]/30"
+                    : "bg-gradient-to-br from-[#3b82f6] to-[#1d63ff] shadow-[#1d63ff]/30"
                 }`}
               >
-                <Icon className="w-5 h-5" />
+                <Icon className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-[#1a1d24]">{card.title}</h3>
-              <p className="text-sm text-[#525866] mt-1">{card.desc}</p>
-            </div>
+              <h3 className="text-lg font-extrabold text-[#0f172a]">
+                {card.title}
+              </h3>
+              <p className="text-sm text-[#475569] mt-1">{card.desc}</p>
+            </TiltCard>
           );
         })}
       </div>
+
+      {/* Super Admin Live Role & User Management Console */}
+      {user?.role === "super_admin" && <SuperAdminRoleManager />}
     </div>
   );
 };
