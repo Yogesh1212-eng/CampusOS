@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import TiltCard from "../components/TiltCard";
 import SuperAdminRoleManager from "../components/SuperAdminRoleManager";
@@ -20,7 +21,7 @@ const roleConfigs = {
     subtitle:
       "Explore BBDNIIT clubs, register for events with QR passes, and download academic notes.",
     cards: [
-      { title: "Explore Clubs", desc: "Browse active BBDNIIT societies", icon: Users, tone: "blue" },
+      { title: "Explore Clubs", desc: "Browse active BBDNIIT societies", icon: Users, tone: "blue", path: "/clubs" },
       { title: "Upcoming Events", desc: "Register & view your QR passes", icon: Calendar, tone: "red" },
       { title: "Academic Hub", desc: "Download branch & semester notes", icon: BookOpen, tone: "blue" },
       { title: "Official Notices", desc: "Check pinned college circulars", icon: Bell, tone: "red" },
@@ -44,7 +45,7 @@ const roleConfigs = {
     subtitle:
       "Manage your assigned club profile, host events, and scan student QR entry tickets.",
     cards: [
-      { title: "My Assigned Club", desc: "Edit club info, team & gallery", icon: Users, tone: "red" },
+      { title: "My Assigned Club", desc: "Edit club info, team & gallery", icon: Users, tone: "red", path: "/clubs" },
       { title: "Manage Events", desc: "Create & update club events", icon: Calendar, tone: "blue" },
       { title: "QR Attendance Scanner", desc: "Scan student tickets at venue", icon: QrCode, tone: "red" },
       { title: "Registrations", desc: "Track event participant lists", icon: FileText, tone: "blue" },
@@ -57,7 +58,7 @@ const roleConfigs = {
     cards: [
       { title: "Notices & Circulars", desc: "Publish & pin official notices", icon: Bell, tone: "red" },
       { title: "Achievement Wall", desc: "Verify & publish submissions", icon: Award, tone: "blue" },
-      { title: "Club & Event Oversight", desc: "Monitor campus club activities", icon: Users, tone: "red" },
+      { title: "Club & Event Oversight", desc: "Monitor campus club activities", icon: Users, tone: "red", path: "/clubs" },
       { title: "Campus Policies", desc: "Update rules & student guidelines", icon: FileText, tone: "blue" },
     ],
   },
@@ -66,7 +67,7 @@ const roleConfigs = {
     subtitle:
       "Full system governance: assign Faculty, Club Admin, or Admin roles and manage campus operations.",
     cards: [
-      { title: "Club Directory Control", desc: "Create clubs & assign Club Admins", icon: Users, tone: "blue" },
+      { title: "Club Directory Control", desc: "Create clubs & assign Club Admins", icon: Users, tone: "blue", path: "/clubs" },
       { title: "Event Oversight", desc: "Full control over all campus events", icon: Calendar, tone: "red" },
       { title: "Notices & Circulars", desc: "Publish system-wide announcements", icon: Bell, tone: "blue" },
       { title: "Portal Policies", desc: "Configure BBDNIIT rules & guidelines", icon: Shield, tone: "red" },
@@ -76,6 +77,7 @@ const roleConfigs = {
 
 const Dashboard = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const config = roleConfigs[user?.role] || roleConfigs.student;
 
   return (
@@ -111,6 +113,7 @@ const Dashboard = () => {
             <TiltCard
               key={card.title}
               glowColor={card.tone}
+              onClick={() => card.path && navigate(card.path)}
               style={{ animationDelay: `${idx * 70}ms` }}
               className={`${
                 isRed ? "glass-card-red" : "glass-card-blue"

@@ -9,6 +9,7 @@ import {
   Menu,
   X,
   Home,
+  Users,
 } from "lucide-react";
 
 const Navbar = () => {
@@ -62,6 +63,18 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-3">
+            <Link
+              to="/clubs"
+              className={`px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition ${
+                location.pathname.startsWith("/clubs")
+                  ? "bg-[#1d63ff] text-white shadow-md shadow-[#1d63ff]/30"
+                  : "text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/12"
+              }`}
+            >
+              <Users className="w-4 h-4 text-current" />
+              Clubs
+            </Link>
+
             {isAuthenticated && user ? (
               <>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#1d63ff]/12 text-[#1d63ff] border border-[#1d63ff]/30 shadow-sm">
@@ -140,6 +153,15 @@ const Navbar = () => {
             >
               <Home className="w-4 h-4 text-[#1d63ff]" />
               Home
+            </Link>
+
+            <Link
+              to="/clubs"
+              onClick={closeMenu}
+              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/10 flex items-center gap-2"
+            >
+              <Users className="w-4 h-4 text-[#f41f4e]" />
+              Clubs Directory
             </Link>
 
             {isAuthenticated && user ? (
