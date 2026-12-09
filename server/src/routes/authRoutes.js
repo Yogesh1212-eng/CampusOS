@@ -12,7 +12,8 @@ const {
     googleLogin,
     getMe,
     getAllUsers,
-    updateUserRole
+    updateUserRole,
+    deleteUser
 } = require("../controllers/authController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -46,5 +47,6 @@ router.post("/send-otp", otpRateLimiter, sendVerificationOTP);
 router.post("/verify-otp", otpRateLimiter, verifyEmailOTP);
 router.post("/forgot-password", otpRateLimiter, forgotPassword);
 router.post("/reset-password", otpRateLimiter, resetPassword);
+router.delete("/users/:id", protect, deleteUser);
 
 module.exports = router;

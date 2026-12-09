@@ -6,6 +6,7 @@ const authRoutes = require("./routes/authRoutes");
 const app = express();
 
 const clubRoutes = require("./routes/clubRoutes");
+const eventRoutes = require("./routes/eventRoutes");
 
 
 app.use(cors());
@@ -23,5 +24,6 @@ app.get("/", (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/clubs", clubRoutes);
+app.use("/api/events", eventRoutes);
 
 module.exports = app;

@@ -1031,6 +1031,41 @@ const updateUserRole = async (req, res) => {
         });
     }
 };
+// ========================================
+// DELETE USER (SUPER ADMIN ONLY)
+// ========================================
+const deleteUser = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const currentUserId = (req.user._id || req.user.id || "").toString();
+
+        if (id === currentUserId) {
+            return res.status(400).json({
+                success: false,
+                message: "You cannot delete your own Super Admin account"
+            });
+        }
+
+        const deletedUser = await User.findByIdAndDelete(id);
+        if (!deletedUser) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "User deleted successfully"
+        });
+    } catch (error) {
+        console.error("Delete User Error:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Server error while deleting user"
+        });
+    }
+};
 
 
 // ========================================
@@ -1047,6 +1082,7 @@ module.exports = {
     googleLogin,
     getMe,
     getAllUsers,
-    updateUserRole
+    updateUserRole,
+    deleteUser
     
 };
