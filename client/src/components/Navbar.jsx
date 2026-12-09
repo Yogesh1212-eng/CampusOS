@@ -11,6 +11,7 @@ import {
   Home,
   Users,
   Calendar,
+  MapPin,
 } from "lucide-react";
 
 const Navbar = () => {
@@ -31,7 +32,7 @@ const Navbar = () => {
     <header className="sticky top-2 sm:top-3 z-50 px-3 sm:px-6">
       <nav className="max-w-7xl mx-auto glass-navbar rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 bg-white/60 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 shadow-[0_10px_35px_rgba(15,23,42,0.08)] transition-all">
         <div className="flex items-center justify-between gap-2">
-          {/* Brand Logo + Title (Larger Interactive BBDNIIT Logo) */}
+          {/* Brand Logo + Title */}
           <Link
             to="/"
             onClick={closeMenu}
@@ -49,10 +50,10 @@ const Navbar = () => {
             </div>
             <div className="truncate">
               <div className="flex items-center gap-0.5">
-                <span className="text-xl sm:text-2xl font-black tracking-tight text-[#1d63ff] transition-colors">
+                <span className="text-xl sm:text-2xl font-black tracking-tight text-[#1d63ff]">
                   Campus
                 </span>
-                <span className="text-xl sm:text-2xl font-black tracking-tight text-[#f41f4e] transition-colors">
+                <span className="text-xl sm:text-2xl font-black tracking-tight text-[#f41f4e]">
                   OS
                 </span>
               </div>
@@ -62,30 +63,18 @@ const Navbar = () => {
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Clean Desktop Navigation (BBD Map + Auth/Dashboard Controls) */}
           <div className="hidden md:flex items-center gap-3">
             <Link
-              to="/clubs"
+              to="/map"
               className={`px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition ${
-                location.pathname.startsWith("/clubs")
+                location.pathname.startsWith("/map")
                   ? "bg-[#1d63ff] text-white shadow-md shadow-[#1d63ff]/30"
                   : "text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/12"
               }`}
             >
-              <Users className="w-4 h-4 text-current" />
-              Clubs
-            </Link>
-
-            <Link
-              to="/events"
-              className={`px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition ${
-                location.pathname.startsWith("/events")
-                  ? "bg-[#f41f4e] text-white shadow-md shadow-[#f41f4e]/30"
-                  : "text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/12"
-              }`}
-            >
-              <Calendar className="w-4 h-4 text-current" />
-              Events
+              <MapPin className="w-4 h-4 text-current" />
+              BBD Map
             </Link>
 
             {isAuthenticated && user ? (
@@ -156,7 +145,7 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile Dropdown Drawer */}
+        {/* Mobile Dropdown Drawer (All Quick Links) */}
         {mobileOpen && (
           <div className="md:hidden mt-3 pt-3 border-t border-[#0f172a]/10 flex flex-col gap-2.5 animate-fade-up">
             <Link
@@ -169,12 +158,21 @@ const Navbar = () => {
             </Link>
 
             <Link
+              to="/map"
+              onClick={closeMenu}
+              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/10 flex items-center gap-2"
+            >
+              <MapPin className="w-4 h-4 text-[#1d63ff]" />
+              BBD Campus Map
+            </Link>
+
+            <Link
               to="/clubs"
               onClick={closeMenu}
               className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/10 flex items-center gap-2"
             >
-              <Users className="w-4 h-4 text-[#1d63ff]" />
-              Clubs Directory
+              <Users className="w-4 h-4 text-[#f41f4e]" />
+              Clubs & Societies
             </Link>
 
             <Link
@@ -182,8 +180,8 @@ const Navbar = () => {
               onClick={closeMenu}
               className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/10 flex items-center gap-2"
             >
-              <Calendar className="w-4 h-4 text-[#f41f4e]" />
-              Campus Events
+              <Calendar className="w-4 h-4 text-[#1d63ff]" />
+              Event Registration
             </Link>
 
             {isAuthenticated && user ? (

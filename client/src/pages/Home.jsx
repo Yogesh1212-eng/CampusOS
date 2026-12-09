@@ -6,34 +6,36 @@ import {
   Users,
   Calendar,
   BookOpen,
-  ShoppingBag,
-  Award,
   Bell,
-  ArrowRight,
+  MapPin,
+  GraduationCap,
   Sparkles,
+  ArrowRight,
   ShieldCheck,
+  Wrench,
 } from "lucide-react";
 
 const modules = [
   {
+    title: "BBD Campus Map",
+    desc: "Explore interactive 3D map of BBDNIIT, BBDITM, Auditorium, Stadium, Hostels & Labs.",
+    icon: MapPin,
+    tone: "blue",
+    path: "/map",
+  },
+  {
     title: "Clubs & Societies",
     desc: "Explore GDG on Campus, Rangbhoomi, Musical, Beauty & technical clubs.",
     icon: Users,
-    tone: "blue",
+    tone: "red",
     path: "/clubs",
   },
   {
-    title: "Campus Events & QR Pass",
+    title: "Event Registration",
     desc: "Register for fests, workshops, and download instant QR entry passes.",
     icon: Calendar,
-    tone: "red",
-    path: "/events",
-  },
-  {
-    title: "Academic Hub",
-    desc: "Access semester notes, branch resources & faculty study materials.",
-    icon: BookOpen,
     tone: "blue",
+    path: "/events",
   },
   {
     title: "Notices & Circulars",
@@ -42,15 +44,15 @@ const modules = [
     tone: "red",
   },
   {
-    title: "Campus Marketplace",
-    desc: "Buy, sell, or request books, drafters & essentials within campus.",
-    icon: ShoppingBag,
+    title: "Academic Hub",
+    desc: "Access semester notes, branch resources & AKTU study materials.",
+    icon: BookOpen,
     tone: "blue",
   },
   {
-    title: "Achievement Wall",
-    desc: "Celebrate hackathon wins, certifications & student milestones.",
-    icon: Award,
+    title: "Faculty Hub",
+    desc: "Faculty portal for sharing lecture notes, circulars & academic mentoring.",
+    icon: GraduationCap,
     tone: "red",
   },
 ];
@@ -698,7 +700,7 @@ const Home = () => {
       </div>
 
       {/* 3D MODULE GRID (Appears cleanly when scrolling down) */}
-      <div className="mt-14 pb-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {modules.map((item, idx) => {
           const Icon = item.icon;
           const isRed = item.tone === "red";
@@ -730,6 +732,19 @@ const Home = () => {
             </TiltCard>
           );
         })}
+      </div>
+
+      {/* Simple Coming Soon Div Below the 6 Features */}
+      <div className="mt-10 mb-16 glass-panel-3d rounded-2xl p-8 text-center animate-fade-up">
+        <div className="w-11 h-11 mx-auto mb-3 rounded-2xl bg-[#1d63ff]/12 text-[#1d63ff] flex items-center justify-center">
+          <Wrench className="w-5 h-5 text-[#f41f4e]" />
+        </div>
+        <h3 className="text-lg sm:text-xl font-extrabold text-[#0f172a]">
+          New feature coming soon........
+        </h3>
+        <p className="text-xs sm:text-sm font-bold text-[#1d63ff] mt-1">
+          Developers are working.
+        </p>
       </div>
     </div>
   );

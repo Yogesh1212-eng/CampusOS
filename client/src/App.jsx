@@ -13,7 +13,7 @@ import Clubs from "./pages/Clubs";
 import ClubDetail from "./pages/ClubDetail";
 import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
-
+import CampusMap from "./pages/CampusMap";
 
 function App() {
   return (
@@ -52,6 +52,7 @@ function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
               <Route path="/events" element={<Events />} />
               <Route path="/events/:identifier" element={<EventDetail />} />
+              <Route path="/map" element={<CampusMap />} />
             </Routes>
           </main>
         </div>
