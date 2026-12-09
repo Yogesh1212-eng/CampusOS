@@ -1,144 +1,565 @@
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import api from "../api/axiosInstance";
 import TiltCard from "../components/TiltCard";
-import SuperAdminRoleManager from "../components/SuperAdminRoleManager";
 import {
+  Shield,
   Users,
   Calendar,
   BookOpen,
   Bell,
-  ShoppingBag,
-  Search,
   Award,
-  FileText,
-  Shield,
-  QrCode,
+  Sparkles,
+  CheckCircle2,
+  XCircle,
+  ArrowUpRight,
+  Search,
+  Trash2,
+  UserCog,
+  AlertCircle,
 } from "lucide-react";
 
-const roleConfigs = {
+const roleConfig = {
   student: {
-    badge: "Student Portal",
-    subtitle:
-      "Explore BBDNIIT clubs, register for events with QR passes, and download academic notes.",
+    badge: "STUDENT PORTAL",
+    tone: "blue",
+    subtitle: "Access your enrolled clubs, QR event passes, study notes & notices.",
     cards: [
-      { title: "Explore Clubs", desc: "Browse active BBDNIIT societies", icon: Users, tone: "blue", path: "/clubs" },
-      { title: "Upcoming Events", desc: "Register & view your QR passes", icon: Calendar, tone: "red" },
-      { title: "Academic Hub", desc: "Download branch & semester notes", icon: BookOpen, tone: "blue" },
-      { title: "Official Notices", desc: "Check pinned college circulars", icon: Bell, tone: "red" },
-      { title: "Campus Market", desc: "Buy & sell student essentials", icon: ShoppingBag, tone: "blue" },
-      { title: "Lost & Found", desc: "Report or claim lost campus items", icon: Search, tone: "red" },
+      {
+        title: "Explore Clubs",
+        desc: "Browse & join technical and cultural societies",
+        icon: Users,
+        tone: "blue",
+        path: "/clubs",
+      },
+      {
+        title: "Events & QR Passes",
+        desc: "Register for campus events & view your QR tickets",
+        icon: Calendar,
+        tone: "red",
+        path: "/events",
+      },
+      {
+        title: "Study Materials",
+        desc: "Download branch & semester resources",
+        icon: BookOpen,
+        tone: "blue",
+      },
+      {
+        title: "Achievements",
+        desc: "View or submit student milestones",
+        icon: Award,
+        tone: "red",
+      },
     ],
   },
   faculty: {
-    badge: "Faculty Hub",
-    subtitle:
-      "Upload subject-wise study materials, share syllabus updates, and highlight student achievements.",
+    badge: "FACULTY PORTAL",
+    tone: "blue",
+    subtitle: "Upload academic resources, post department notices & mentor clubs.",
     cards: [
-      { title: "Upload Study Notes", desc: "Share PDFs by subject & semester", icon: BookOpen, tone: "blue" },
-      { title: "Academic Updates", desc: "Post syllabus & exam updates", icon: FileText, tone: "red" },
-      { title: "Achievement Wall", desc: "Submit student/faculty milestones", icon: Award, tone: "blue" },
-      { title: "Official Notices", desc: "View faculty circulars", icon: Bell, tone: "red" },
+      {
+        title: "Upload Notes",
+        desc: "Share PDFs & study guides with students",
+        icon: BookOpen,
+        tone: "blue",
+      },
+      {
+        title: "Department Notices",
+        desc: "Publish academic circulars & exam schedules",
+        icon: Bell,
+        tone: "red",
+      },
+      {
+        title: "Campus Events",
+        desc: "Browse upcoming BBDNIIT workshops & seminars",
+        icon: Calendar,
+        tone: "blue",
+        path: "/events",
+      },
+      {
+        title: "Club Directory",
+        desc: "Coordinate with student societies",
+        icon: Users,
+        tone: "red",
+        path: "/clubs",
+      },
     ],
   },
   club_admin: {
-    badge: "Club Admin Console",
-    subtitle:
-      "Manage your assigned club profile, host events, and scan student QR entry tickets.",
+    badge: "CLUB ADMIN WORKSPACE",
+    tone: "red",
+    subtitle: "Manage your club profile, host events & scan student QR tickets.",
     cards: [
-      { title: "My Assigned Club", desc: "Edit club info, team & gallery", icon: Users, tone: "red", path: "/clubs" },
-      { title: "Manage Events", desc: "Create & update club events", icon: Calendar, tone: "blue" },
-      { title: "QR Attendance Scanner", desc: "Scan student tickets at venue", icon: QrCode, tone: "red" },
-      { title: "Registrations", desc: "Track event participant lists", icon: FileText, tone: "blue" },
+      {
+        title: "My Club Profile",
+        desc: "Update logo, core team, past events & recruitment",
+        icon: Users,
+        tone: "blue",
+        path: "/clubs",
+      },
+      {
+        title: "Host & Manage Events",
+        desc: "Create events, view attendees & scan gate QR passes",
+        icon: Calendar,
+        tone: "red",
+        path: "/events",
+      },
+      {
+        title: "Club Announcements",
+        desc: "Broadcast updates to campus students",
+        icon: Bell,
+        tone: "blue",
+      },
+      {
+        title: "Event Highlights",
+        desc: "Showcase past event winners & photos",
+        icon: CheckCircle2,
+        tone: "red",
+        path: "/clubs",
+      },
     ],
   },
   admin: {
-    badge: "Admin Operations",
-    subtitle:
-      "Publish official notices, verify achievements, and moderate portal content.",
+    badge: "CAMPUS ADMIN PANEL",
+    tone: "blue",
+    subtitle: "Oversee campus clubs, approve events, moderate posts & issue notices.",
     cards: [
-      { title: "Notices & Circulars", desc: "Publish & pin official notices", icon: Bell, tone: "red" },
-      { title: "Achievement Wall", desc: "Verify & publish submissions", icon: Award, tone: "blue" },
-      { title: "Club & Event Oversight", desc: "Monitor campus club activities", icon: Users, tone: "red", path: "/clubs" },
-      { title: "Campus Policies", desc: "Update rules & student guidelines", icon: FileText, tone: "blue" },
+      {
+        title: "Clubs & Societies",
+        desc: "Manage campus clubs and assignments",
+        icon: Users,
+        tone: "blue",
+        path: "/clubs",
+      },
+      {
+        title: "Event Oversight",
+        desc: "Create, edit, scan & monitor all campus events",
+        icon: Calendar,
+        tone: "red",
+        path: "/events",
+      },
+      {
+        title: "Official Notices",
+        desc: "Pin campus-wide announcements",
+        icon: Bell,
+        tone: "blue",
+      },
+      {
+        title: "Achievement Moderation",
+        desc: "Verify student achievement submissions",
+        icon: Award,
+        tone: "red",
+      },
     ],
   },
   super_admin: {
-    badge: "Super Admin Authority",
+    badge: "SUPER ADMIN AUTHORITY",
+    tone: "red",
     subtitle:
       "Full system governance: assign Faculty, Club Admin, or Admin roles and manage campus operations.",
     cards: [
-      { title: "Club Directory Control", desc: "Create clubs & assign Club Admins", icon: Users, tone: "blue", path: "/clubs" },
-      { title: "Event Oversight", desc: "Full control over all campus events", icon: Calendar, tone: "red" },
-      { title: "Notices & Circulars", desc: "Publish system-wide announcements", icon: Bell, tone: "blue" },
-      { title: "Portal Policies", desc: "Configure BBDNIIT rules & guidelines", icon: Shield, tone: "red" },
+      {
+        title: "Club Directory Control",
+        desc: "Create clubs & assign Club Admins",
+        icon: Users,
+        tone: "blue",
+        path: "/clubs",
+      },
+      {
+        title: "Event Oversight",
+        desc: "Full control over all campus events & QR check-ins",
+        icon: Calendar,
+        tone: "red",
+        path: "/events",
+      },
+      {
+        title: "Notices & Circulars",
+        desc: "Publish system-wide announcements",
+        icon: Bell,
+        tone: "blue",
+      },
+      {
+        title: "Portal Policies",
+        desc: "Configure BBDNIIT rules & guidelines",
+        icon: Shield,
+        tone: "red",
+      },
     ],
   },
 };
 
+const allRoles = [
+  { value: "student", label: "Student" },
+  { value: "faculty", label: "Faculty" },
+  { value: "club_admin", label: "Club Admin" },
+  { value: "admin", label: "Admin" },
+  { value: "super_admin", label: "Super Admin" },
+];
+
 const Dashboard = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const config = roleConfigs[user?.role] || roleConfigs.student;
+  const config = roleConfig[user?.role] || roleConfig.student;
+  const isSuperAdmin = user?.role === "super_admin";
+
+  // Super Admin User Management State
+  const [usersList, setUsersList] = useState([]);
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [userSearch, setUserSearch] = useState("");
+  const [roleFilter, setRoleFilter] = useState("all");
+  const [actionMsg, setActionMsg] = useState({ type: "", text: "" });
+  const [updatingId, setUpdatingId] = useState("");
+
+  const fetchAllUsers = async () => {
+    if (!isSuperAdmin) return;
+    setUsersLoading(true);
+    try {
+      const res = await api.get("/auth/users");
+      const list =
+        res.data?.users ||
+        res.data?.data ||
+        (Array.isArray(res.data) ? res.data : []);
+      setUsersList(list);
+    } catch (err) {
+      setActionMsg({
+        type: "error",
+        text: err.response?.data?.message || "Failed to load registered users.",
+      });
+    } finally {
+      setUsersLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isSuperAdmin) {
+      fetchAllUsers();
+    }
+  }, [isSuperAdmin]);
+
+  const handleRoleChange = async (targetUserId, newRole) => {
+    setUpdatingId(targetUserId);
+    setActionMsg({ type: "", text: "" });
+    try {
+      const res = await api.patch(`/auth/users/${targetUserId}/role`, {
+        role: newRole,
+      });
+      if (res.data?.success) {
+        setUsersList((prev) =>
+          prev.map((u) => (u._id === targetUserId ? { ...u, role: newRole } : u))
+        );
+        setActionMsg({
+          type: "success",
+          text: `Role updated to ${newRole.replace("_", " ").toUpperCase()}.`,
+        });
+      }
+    } catch (err) {
+      setActionMsg({
+        type: "error",
+        text: err.response?.data?.message || "Failed to update user role.",
+      });
+    } finally {
+      setUpdatingId("");
+    }
+  };
+
+  const handleDeleteUser = async (targetUser) => {
+    const currentUserId = (user?._id || user?.id || "").toString();
+    if (targetUser._id === currentUserId) {
+      setActionMsg({
+        type: "error",
+        text: "You cannot delete your own Super Admin account.",
+      });
+      return;
+    }
+
+    if (
+      !window.confirm(
+        `Delete user "${targetUser.name}" (${targetUser.email}) permanently?`
+      )
+    ) {
+      return;
+    }
+
+    setUpdatingId(targetUser._id);
+    setActionMsg({ type: "", text: "" });
+    try {
+      const res = await api.delete(`/auth/users/${targetUser._id}`);
+      if (res.data?.success) {
+        setUsersList((prev) => prev.filter((u) => u._id !== targetUser._id));
+        setActionMsg({
+          type: "success",
+          text: `Deleted ${targetUser.name} (${targetUser.email}).`,
+        });
+      }
+    } catch (err) {
+      setActionMsg({
+        type: "error",
+        text: err.response?.data?.message || "Failed to delete user.",
+      });
+    } finally {
+      setUpdatingId("");
+    }
+  };
+
+  const filteredUsers = usersList.filter((u) => {
+    const matchesRole = roleFilter === "all" || u.role === roleFilter;
+    const query = userSearch.trim().toLowerCase();
+    const matchesSearch =
+      !query ||
+      (u.name || "").toLowerCase().includes(query) ||
+      (u.email || "").toLowerCase().includes(query);
+    return matchesRole && matchesSearch;
+  });
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8 sm:py-10">
-      {/* Header Banner */}
-      <div className="glass-panel-3d rounded-3xl p-6 sm:p-8 mb-8 animate-fade-up flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      {/* 3D Role Banner */}
+      <div className="glass-panel-3d rounded-3xl p-8 md:p-10 animate-fade-up flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div>
-          <span className="inline-block px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#f41f4e]/12 text-[#f41f4e] border border-[#f41f4e]/25 mb-2">
+          <div
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3 ${
+              config.tone === "red"
+                ? "bg-[#f41f4e]/12 text-[#f41f4e] border border-[#f41f4e]/30"
+                : "bg-[#1d63ff]/12 text-[#1d63ff] border border-[#1d63ff]/30"
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
             {config.badge}
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">
+          </div>
+
+          <h1 className="text-3xl md:text-4xl font-extrabold text-[#0f172a]">
             Welcome, <span className="text-[#1d63ff]">{user?.name}</span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#475569] mt-1">
+          <p className="text-[#475569] mt-2 text-sm md:text-base max-w-2xl">
             {config.subtitle}
           </p>
         </div>
 
-        <div className="glass-card-blue px-4 py-3 rounded-2xl text-xs shrink-0">
-          <p className="text-[#475569] font-medium">Signed in as</p>
-          <p className="font-extrabold text-[#1d63ff] text-sm break-all">
+        <div className="glass-card-blue rounded-2xl px-5 py-4 shrink-0">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#64748b]">
+            Signed in as
+          </p>
+          <p className="text-sm font-extrabold text-[#0f172a] mt-0.5">
             {user?.email}
           </p>
         </div>
       </div>
 
-      {/* Role Action Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        {config.cards.map((card, idx) => {
-          const Icon = card.icon;
-          const isRed = card.tone === "red";
+      {/* 3D Action Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {config.cards.map((item, idx) => {
+          const Icon = item.icon;
+          const isRed = item.tone === "red";
+          const isClickable = Boolean(item.path);
+
           return (
             <TiltCard
-              key={card.title}
-              glowColor={card.tone}
-              onClick={() => card.path && navigate(card.path)}
-              style={{ animationDelay: `${idx * 70}ms` }}
+              key={item.title}
+              glowColor={item.tone}
+              onClick={() => isClickable && navigate(item.path)}
+              style={{ animationDelay: `${idx * 80}ms` }}
               className={`${
                 isRed ? "glass-card-red" : "glass-card-blue"
-              } rounded-2xl p-6 animate-fade-up cursor-pointer`}
+              } rounded-2xl p-6 animate-fade-up ${
+                isClickable ? "cursor-pointer group" : ""
+              }`}
             >
-              <div
-                className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 text-white shadow-lg ${
-                  isRed
-                    ? "bg-gradient-to-br from-[#ff3b6b] to-[#f41f4e] shadow-[#f41f4e]/30"
-                    : "bg-gradient-to-br from-[#3b82f6] to-[#1d63ff] shadow-[#1d63ff]/30"
-                }`}
-              >
-                <Icon className="w-6 h-6" />
+              <div className="flex items-start justify-between mb-4">
+                <div
+                  className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-lg ${
+                    isRed
+                      ? "bg-gradient-to-br from-[#ff3b6b] to-[#f41f4e] shadow-[#f41f4e]/30"
+                      : "bg-gradient-to-br from-[#3b82f6] to-[#1d63ff] shadow-[#1d63ff]/30"
+                  }`}
+                >
+                  <Icon className="w-6 h-6" />
+                </div>
+
+                {isClickable && (
+                  <span className="p-2 rounded-xl bg-white/75 text-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-white transition">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                )}
               </div>
+
               <h3 className="text-lg font-extrabold text-[#0f172a]">
-                {card.title}
+                {item.title}
               </h3>
-              <p className="text-sm text-[#475569] mt-1">{card.desc}</p>
+              <p className="text-sm text-[#475569] mt-1">{item.desc}</p>
             </TiltCard>
           );
         })}
       </div>
 
-      {/* Super Admin Live Role & User Management Console */}
-      {user?.role === "super_admin" && <SuperAdminRoleManager />}
+      {/* SUPER ADMIN USER & ROLE ASSIGNMENT CONSOLE */}
+      {isSuperAdmin && (
+        <div className="glass-panel-3d rounded-3xl p-6 sm:p-8 animate-fade-up space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#0f172a]/10 pb-5">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#1d63ff]/12 text-[#1d63ff] mb-2">
+                <UserCog className="w-3.5 h-3.5 text-[#f41f4e]" />
+                5-Role Directory & Access Control
+              </div>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a]">
+                Registered Campus Accounts ({usersList.length})
+              </h2>
+              <p className="text-xs text-[#475569] mt-0.5">
+                View email verification status, assign Student, Faculty, Club Admin, Admin, or Super Admin roles, or remove accounts.
+              </p>
+            </div>
+
+            {/* Search & Role Filter */}
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <div className="relative">
+                <Search className="w-4 h-4 text-[#64748b] absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={userSearch}
+                  onChange={(e) => setUserSearch(e.target.value)}
+                  placeholder="Search name or email..."
+                  className="pl-9 pr-3.5 py-2 rounded-xl glass-input text-xs w-full sm:w-60"
+                />
+              </div>
+
+              <select
+                value={roleFilter}
+                onChange={(e) => setRoleFilter(e.target.value)}
+                className="px-3.5 py-2 rounded-xl glass-input text-xs font-bold"
+              >
+                <option value="all">All Roles</option>
+                {allRoles.map((r) => (
+                  <option key={r.value} value={r.value}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {actionMsg.text && (
+            <div
+              className={`p-3.5 rounded-2xl text-xs font-bold flex items-center gap-2 border ${
+                actionMsg.type === "error"
+                  ? "bg-[#f41f4e]/12 border-[#f41f4e]/30 text-[#be123c]"
+                  : "bg-emerald-500/12 border-emerald-500/30 text-emerald-800"
+              }`}
+            >
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{actionMsg.text}</span>
+            </div>
+          )}
+
+          {usersLoading ? (
+            <p className="py-8 text-center text-xs font-bold text-[#1d63ff]">
+              Loading registered users...
+            </p>
+          ) : filteredUsers.length === 0 ? (
+            <p className="py-8 text-center text-xs font-semibold text-[#64748b]">
+              No matching users found.
+            </p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-[#0f172a]/12 text-[#475569] uppercase text-[10px] font-extrabold">
+                    <th className="py-3 px-3">Name</th>
+                    <th className="py-3 px-3">Email ID</th>
+                    <th className="py-3 px-3">Email Status</th>
+                    <th className="py-3 px-3">Current Role</th>
+                    <th className="py-3 px-3">Assign Role</th>
+                    <th className="py-3 px-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#0f172a]/8">
+                  {filteredUsers.map((u) => {
+                    const currentUserId = (user?._id || user?.id || "").toString();
+                    const isSelf = u._id === currentUserId;
+                    const isEmailVerified = Boolean(
+                      u.isVerified ?? u.isEmailVerified
+                    );
+
+                    return (
+                      <tr key={u._id} className="hover:bg-white/60 transition">
+                        <td className="py-3 px-3 font-extrabold text-[#0f172a]">
+                          {u.name}{" "}
+                          {isSelf && (
+                            <span className="ml-1.5 px-2 py-0.5 rounded-full text-[9px] bg-[#1d63ff]/15 text-[#1d63ff]">
+                              YOU
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3 px-3 font-semibold text-[#334155]">
+                          {u.email}
+                        </td>
+                        <td className="py-3 px-3">
+                          {isEmailVerified ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 border border-emerald-500/25">
+                              <CheckCircle2 className="w-3 h-3" />
+                              Verified
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-700 border border-amber-500/25">
+                              <XCircle className="w-3 h-3" />
+                              Unverified
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3 px-3">
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase ${
+                              u.role === "super_admin"
+                                ? "bg-[#f41f4e]/15 text-[#f41f4e]"
+                                : u.role === "admin" || u.role === "club_admin"
+                                ? "bg-[#1d63ff]/15 text-[#1d63ff]"
+                                : "bg-slate-200/80 text-slate-700"
+                            }`}
+                          >
+                            {u.role.replace("_", " ")}
+                          </span>
+                        </td>
+                        <td className="py-3 px-3">
+                          <select
+                            disabled={updatingId === u._id || isSelf}
+                            value={u.role}
+                            onChange={(e) =>
+                              handleRoleChange(u._id, e.target.value)
+                            }
+                            className="px-3 py-1.5 rounded-xl bg-white/90 border border-[#0f172a]/15 text-xs font-bold text-[#0f172a] cursor-pointer disabled:opacity-50"
+                          >
+                            {allRoles.map((r) => (
+                              <option key={r.value} value={r.value}>
+                                {r.label}
+                              </option>
+                            ))}
+                          </select>
+                        </td>
+                        <td className="py-3 px-3 text-right">
+                          <button
+                            type="button"
+                            disabled={updatingId === u._id || isSelf}
+                            onClick={() => handleDeleteUser(u)}
+                            title={
+                              isSelf
+                                ? "Cannot delete your own account"
+                                : "Delete user"
+                            }
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#f41f4e]/12 hover:bg-[#f41f4e] text-[#f41f4e] hover:text-white font-extrabold text-[11px] transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

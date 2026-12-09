@@ -10,6 +10,7 @@ import {
   X,
   Home,
   Users,
+  Calendar,
 } from "lucide-react";
 
 const Navbar = () => {
@@ -28,30 +29,30 @@ const Navbar = () => {
 
   return (
     <header className="sticky top-2 sm:top-3 z-50 px-3 sm:px-6">
-      <nav className="max-w-7xl mx-auto glass-navbar rounded-2xl px-3.5 sm:px-5 py-2.5 sm:py-3">
+      <nav className="max-w-7xl mx-auto glass-navbar rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 bg-white/60 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 shadow-[0_10px_35px_rgba(15,23,42,0.08)] transition-all">
         <div className="flex items-center justify-between gap-2">
-          {/* Brand Logo + Title */}
+          {/* Brand Logo + Title (Larger Interactive BBDNIIT Logo) */}
           <Link
             to="/"
             onClick={closeMenu}
-            className="flex items-center gap-2.5 sm:gap-3.5 group min-w-0"
+            className="flex items-center gap-3 sm:gap-4 group min-w-0"
           >
-            <div className="p-1 sm:p-1.5 rounded-xl bg-white/85 shadow-md border border-white shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-2">
+            <div className="p-1.5 sm:p-2 rounded-2xl bg-white/90 shadow-md border border-white shrink-0 transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-2 group-hover:shadow-lg group-hover:shadow-[#1d63ff]/20">
               <img
                 src="/bbd-logo.png"
                 alt="BBDNIIT"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
                 }}
-                className="h-7 sm:h-9 w-auto object-contain"
+                className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300"
               />
             </div>
             <div className="truncate">
               <div className="flex items-center gap-0.5">
-                <span className="text-lg sm:text-xl font-black tracking-tight text-[#1d63ff]">
+                <span className="text-xl sm:text-2xl font-black tracking-tight text-[#1d63ff] transition-colors">
                   Campus
                 </span>
-                <span className="text-lg sm:text-xl font-black tracking-tight text-[#f41f4e]">
+                <span className="text-xl sm:text-2xl font-black tracking-tight text-[#f41f4e] transition-colors">
                   OS
                 </span>
               </div>
@@ -73,6 +74,18 @@ const Navbar = () => {
             >
               <Users className="w-4 h-4 text-current" />
               Clubs
+            </Link>
+
+            <Link
+              to="/events"
+              className={`px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition ${
+                location.pathname.startsWith("/events")
+                  ? "bg-[#f41f4e] text-white shadow-md shadow-[#f41f4e]/30"
+                  : "text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/12"
+              }`}
+            >
+              <Calendar className="w-4 h-4 text-current" />
+              Events
             </Link>
 
             {isAuthenticated && user ? (
@@ -160,8 +173,17 @@ const Navbar = () => {
               onClick={closeMenu}
               className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/10 flex items-center gap-2"
             >
-              <Users className="w-4 h-4 text-[#f41f4e]" />
+              <Users className="w-4 h-4 text-[#1d63ff]" />
               Clubs Directory
+            </Link>
+
+            <Link
+              to="/events"
+              onClick={closeMenu}
+              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-[#0f172a] bg-white/75 hover:bg-white border border-[#0f172a]/10 flex items-center gap-2"
+            >
+              <Calendar className="w-4 h-4 text-[#f41f4e]" />
+              Campus Events
             </Link>
 
             {isAuthenticated && user ? (

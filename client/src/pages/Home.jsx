@@ -27,6 +27,7 @@ const modules = [
     desc: "Register for fests, workshops, and download instant QR entry passes.",
     icon: Calendar,
     tone: "red",
+    path: "/events",
   },
   {
     title: "Academic Hub",
