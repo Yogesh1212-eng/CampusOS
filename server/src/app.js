@@ -10,6 +10,7 @@ const eventRoutes = require("./routes/eventRoutes");
 const noticeRoutes = require("./routes/noticeRoutes");
 const resourceRoutes = require("./routes/resourceRoutes");
 const path = require("path");
+const facultyRoutes = require("./routes/facultyRoutes");
 
 
 app.use(cors());
@@ -31,4 +32,7 @@ app.use("/api/events", eventRoutes);
 app.use("/api/notices", noticeRoutes);
 app.use("/api/resources", resourceRoutes);
 app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
+app.use("/api/faculty", facultyRoutes);
+
+
 module.exports = app;
