@@ -8,6 +8,8 @@ const app = express();
 const clubRoutes = require("./routes/clubRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const noticeRoutes = require("./routes/noticeRoutes");
+const resourceRoutes = require("./routes/resourceRoutes");
+const path = require("path");
 
 
 app.use(cors());
@@ -27,5 +29,6 @@ app.use("/api/auth", authRoutes);
 app.use("/api/clubs", clubRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/notices", noticeRoutes);
-
+app.use("/api/resources", resourceRoutes);
+app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 module.exports = app;
