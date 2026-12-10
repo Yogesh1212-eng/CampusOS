@@ -14,6 +14,7 @@ import {
   MapPin,
   Bell,
   BookOpen,
+  GraduationCap,
 } from "lucide-react";
 
 const navFeatures = [
@@ -23,6 +24,7 @@ const navFeatures = [
   { label: "Event Registration", path: "/events", icon: Calendar, tone: "blue" },
   { label: "Notices & Circulars", path: "/notices", icon: Bell, tone: "red" },
   { label: "Academic Hub", path: "/academics", icon: BookOpen, tone: "blue" },
+  { label: "Faculty Hub", path: "/faculty", icon: GraduationCap, tone: "red" },
 ];
 
 const Navbar = () => {

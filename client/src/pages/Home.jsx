@@ -12,7 +12,14 @@ import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  Wrench,
+  ShoppingBag,
+  SearchCheck,
+  Award,
+  Bot,
+  Briefcase,
+  FileCheck2,
+  MessageSquare,
+  Rocket,
 } from "lucide-react";
 
 const modules = [
@@ -42,7 +49,7 @@ const modules = [
     desc: "Official BBDNIIT announcements, exam schedules & pinned updates.",
     icon: Bell,
     tone: "red",
-    path:"/notices",
+    path: "/notices",
   },
   {
     title: "Academic Hub",
@@ -56,6 +63,52 @@ const modules = [
     desc: "Faculty portal for sharing lecture notes, circulars & academic mentoring.",
     icon: GraduationCap,
     tone: "red",
+    path: "/faculty",
+  },
+];
+
+const upcomingFeatures = [
+  {
+    title: "Campus Marketplace",
+    desc: "Buy, sell, or exchange engineering books, calculators, lab coats & hostel essentials safely within BBDNIIT.",
+    icon: ShoppingBag,
+    tone: "blue",
+  },
+  {
+    title: "Lost & Found",
+    desc: "Report misplaced ID cards, gadgets, or notebooks on campus and verify rightful owners quickly.",
+    icon: SearchCheck,
+    tone: "red",
+  },
+  {
+    title: "Achievement Wall",
+    desc: "Celebrate student hackathon wins, research papers, sports medals & coding milestones across campus.",
+    icon: Award,
+    tone: "blue",
+  },
+  {
+    title: "AI Campus Chatbot",
+    desc: "24/7 AI assistant trained on BBDNIIT notices, AKTU syllabus, lab locations & event schedules.",
+    icon: Bot,
+    tone: "red",
+  },
+  {
+    title: "Placement Hub",
+    desc: "Track Training & Placement drives, company eligibility criteria, interview experiences & prep material.",
+    icon: Briefcase,
+    tone: "blue",
+  },
+  {
+    title: "Campus Policy",
+    desc: "Centralized digital handbook for attendance rules, hostel guidelines, anti-ragging & exam norms.",
+    icon: FileCheck2,
+    tone: "red",
+  },
+  {
+    title: "Campus Forum & Discussions",
+    desc: "Peer-to-peer Q&A threads for coding doubts, project teammates, AKTU exam prep & campus ideas.",
+    icon: MessageSquare,
+    tone: "blue",
   },
 ];
 
@@ -100,8 +153,8 @@ const Home = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6">
-      {/* FULL-VIEWPORT HERO WRAPPER: Generous top/bottom spacing and taller hero panel */}
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      {/* FULL-VIEWPORT HERO WRAPPER */}
       <div className="min-h-[calc(100vh-5rem)] flex flex-col justify-center pt-8 pb-12 sm:pt-12 sm:pb-16">
         <div className="glass-panel-3d rounded-[2rem] min-h-[calc(100vh-10rem)] p-7 sm:p-10 lg:px-12 lg:py-14 animate-fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column */}
@@ -180,26 +233,22 @@ const Home = () => {
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <defs>
-                  {/* Realistic Warm Cream Facade Lighting */}
                   <linearGradient id="creamSunlit" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#FFFDF5" />
                     <stop offset="55%" stopColor="#F9F1DC" />
                     <stop offset="100%" stopColor="#EDE0C4" />
                   </linearGradient>
 
-                  {/* Shaded Perspective Wing Wall */}
                   <linearGradient id="creamShaded" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#F5ECD5" />
                     <stop offset="100%" stopColor="#E2D3B3" />
                   </linearGradient>
 
-                  {/* Tower Right Face Depth Gradient */}
                   <linearGradient id="towerFace" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#FFFDF7" />
                     <stop offset="100%" stopColor="#E6D8B8" />
                   </linearGradient>
 
-                  {/* Terracotta Red Ground Floor Facade */}
                   <linearGradient id="terracottaSun" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#E3655B" />
                     <stop offset="100%" stopColor="#BD4339" />
@@ -210,7 +259,6 @@ const Home = () => {
                     <stop offset="100%" stopColor="#A6372E" />
                   </linearGradient>
 
-                  {/* Reflective Tinted Glass Window Gradient */}
                   <linearGradient id="windowGlass" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#334155" />
                     <stop offset="45%" stopColor="#1E293B" />
@@ -218,21 +266,18 @@ const Home = () => {
                     <stop offset="100%" stopColor="#0F172A" />
                   </linearGradient>
 
-                  {/* Deep Recessed Arch Shadow */}
                   <linearGradient id="archRecess" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stopColor="#C8B894" stopOpacity="0.85" />
                     <stop offset="45%" stopColor="#EFE5CE" stopOpacity="0.4" />
                     <stop offset="100%" stopColor="#FFFDF7" stopOpacity="0.1" />
                   </linearGradient>
 
-                  {/* Lush Roundabout Grass */}
                   <radialGradient id="roundaboutGrass" cx="50%" cy="45%" r="55%">
                     <stop offset="0%" stopColor="#4ADE80" />
                     <stop offset="65%" stopColor="#22C55E" />
                     <stop offset="100%" stopColor="#15803D" />
                   </radialGradient>
 
-                  {/* Tree Foliage Gradients */}
                   <radialGradient id="treeCanopyLight" cx="35%" cy="30%" r="70%">
                     <stop offset="0%" stopColor="#4ADE80" />
                     <stop offset="55%" stopColor="#16A34A" />
@@ -701,8 +746,8 @@ const Home = () => {
         </div>
       </div>
 
-      {/* 3D MODULE GRID (Appears cleanly when scrolling down) */}
-      <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* 3D ACTIVE MODULE GRID */}
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {modules.map((item, idx) => {
           const Icon = item.icon;
           const isRed = item.tone === "red";
@@ -736,18 +781,68 @@ const Home = () => {
         })}
       </div>
 
-      {/* Simple Coming Soon Div Below the 6 Features */}
-      <div className="mt-10 mb-16 glass-panel-3d rounded-2xl p-8 text-center animate-fade-up">
-        <div className="w-11 h-11 mx-auto mb-3 rounded-2xl bg-[#1d63ff]/12 text-[#1d63ff] flex items-center justify-center">
-          <Wrench className="w-5 h-5 text-[#f41f4e]" />
+      {/* UPCOMING FEATURES ROADMAP SHOWCASE PANEL */}
+      <section className="mt-16 glass-panel-3d rounded-[2rem] p-7 sm:p-10 lg:p-12 animate-fade-up space-y-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#0f172a]/10 pb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#f41f4e]/12 text-[#f41f4e] border border-[#f41f4e]/25 mb-3">
+              <Rocket className="w-3.5 h-3.5" />
+              Phase 2 Product Roadmap
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a]">
+              Our Next <span className="text-[#1d63ff]">Upcoming</span>{" "}
+              <span className="text-[#f41f4e]">Features</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-[#475569] mt-1.5 max-w-2xl">
+              Expanding CampusOS into a complete student life, career &
+              AI-powered ecosystem for BBDNIIT Lucknow.
+            </p>
+          </div>
+
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/85 border border-[#1d63ff]/20 text-xs font-extrabold text-[#1d63ff] self-start lg:self-auto">
+            <Sparkles className="w-4 h-4 text-[#f41f4e]" />
+            7 Modules Under Active Development
+          </span>
         </div>
-        <h3 className="text-lg sm:text-xl font-extrabold text-[#0f172a]">
-          New feature coming soon........
-        </h3>
-        <p className="text-xs sm:text-sm font-bold text-[#1d63ff] mt-1">
-          Developers are working.
-        </p>
-      </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          {upcomingFeatures.map((feat) => {
+            const Icon = feat.icon;
+            const isRed = feat.tone === "red";
+            return (
+              <div
+                key={feat.title}
+                className={`${
+                  isRed ? "glass-card-red" : "glass-card-blue"
+                } rounded-2xl p-5 flex flex-col justify-between gap-4 transition-transform duration-300 hover:-translate-y-1`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-md ${
+                        isRed
+                          ? "bg-gradient-to-br from-[#ff3b6b] to-[#f41f4e]"
+                          : "bg-gradient-to-br from-[#3b82f6] to-[#1d63ff]"
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/90 text-[#0f172a] border border-[#0f172a]/10">
+                      Coming Soon
+                    </span>
+                  </div>
+                  <h3 className="text-base font-extrabold text-[#0f172a]">
+                    {feat.title}
+                  </h3>
+                  <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
+                    {feat.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 };

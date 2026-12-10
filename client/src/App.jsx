@@ -16,11 +16,15 @@ import EventDetail from "./pages/EventDetail";
 import CampusMap from "./pages/CampusMap";
 import Notices from "./pages/Notices";
 import AcademicHub from "./pages/AcademicHub";
+import FacultyHub from "./pages/FacultyHub";
+import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+      <ScrollToTop />
         <div className="min-h-screen flex flex-col relative">
           {/* 3D Animated Orbs, Glass Ring & Grid behind frosted glass */}
           <div className="campus-bg-canvas" aria-hidden="true">
@@ -57,9 +61,12 @@ function App() {
               <Route path="/map" element={<CampusMap />} />
               <Route path="/notices" element={<Notices />} />
               <Route path="/academics" element={<AcademicHub />} />
-              
+              <Route path="/faculty" element={<FacultyHub />} />
+
             </Routes>
           </main>
+          <Footer />
+
         </div>
       </BrowserRouter>
     </AuthProvider>
