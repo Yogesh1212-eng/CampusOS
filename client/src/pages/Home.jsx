@@ -42,6 +42,7 @@ const modules = [
     desc: "Official BBDNIIT announcements, exam schedules & pinned updates.",
     icon: Bell,
     tone: "red",
+    path:"/notices",
   },
   {
     title: "Academic Hub",

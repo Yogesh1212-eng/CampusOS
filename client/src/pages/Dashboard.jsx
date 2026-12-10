@@ -18,6 +18,7 @@ import {
   Trash2,
   UserCog,
   AlertCircle,
+  MapPin,
 } from "lucide-react";
 
 const roleConfig = {
@@ -27,18 +28,32 @@ const roleConfig = {
     subtitle: "Access your enrolled clubs, QR event passes, study notes & notices.",
     cards: [
       {
+        title: "BBD Campus Map",
+        desc: "Explore interactive 3D map of buildings, labs & hostels",
+        icon: MapPin,
+        tone: "blue",
+        path: "/map",
+      },
+      {
         title: "Explore Clubs",
         desc: "Browse & join technical and cultural societies",
         icon: Users,
-        tone: "blue",
+        tone: "red",
         path: "/clubs",
       },
       {
         title: "Events & QR Passes",
         desc: "Register for campus events & view your QR tickets",
         icon: Calendar,
-        tone: "red",
+        tone: "blue",
         path: "/events",
+      },
+      {
+        title: "Notices & Circulars",
+        desc: "View official AKTU exam schedules & campus updates",
+        icon: Bell,
+        tone: "red",
+        path: "/notices",
       },
       {
         title: "Study Materials",
@@ -60,16 +75,17 @@ const roleConfig = {
     subtitle: "Upload academic resources, post department notices & mentor clubs.",
     cards: [
       {
-        title: "Upload Notes",
-        desc: "Share PDFs & study guides with students",
-        icon: BookOpen,
-        tone: "blue",
-      },
-      {
         title: "Department Notices",
         desc: "Publish academic circulars & exam schedules",
         icon: Bell,
         tone: "red",
+        path: "/notices",
+      },
+      {
+        title: "Upload Notes",
+        desc: "Share PDFs & study guides with students",
+        icon: BookOpen,
+        tone: "blue",
       },
       {
         title: "Campus Events",
@@ -107,10 +123,11 @@ const roleConfig = {
         path: "/events",
       },
       {
-        title: "Club Announcements",
-        desc: "Broadcast updates to campus students",
+        title: "Notices & Circulars",
+        desc: "View official BBDNIIT announcements & circulars",
         icon: Bell,
         tone: "blue",
+        path: "/notices",
       },
       {
         title: "Event Highlights",
@@ -142,9 +159,10 @@ const roleConfig = {
       },
       {
         title: "Official Notices",
-        desc: "Pin campus-wide announcements",
+        desc: "Publish & pin campus-wide announcements",
         icon: Bell,
         tone: "blue",
+        path: "/notices",
       },
       {
         title: "Achievement Moderation",
@@ -176,15 +194,17 @@ const roleConfig = {
       },
       {
         title: "Notices & Circulars",
-        desc: "Publish system-wide announcements",
+        desc: "Publish & pin system-wide announcements",
         icon: Bell,
         tone: "blue",
+        path: "/notices",
       },
       {
-        title: "Portal Policies",
-        desc: "Configure BBDNIIT rules & guidelines",
-        icon: Shield,
+        title: "BBD Campus Map",
+        desc: "Inspect 3D campus blueprint & Utkarsh event zones",
+        icon: MapPin,
         tone: "red",
+        path: "/map",
       },
     ],
   },
