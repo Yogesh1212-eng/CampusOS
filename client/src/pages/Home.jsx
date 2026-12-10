@@ -49,6 +49,7 @@ const modules = [
     desc: "Access semester notes, branch resources & AKTU study materials.",
     icon: BookOpen,
     tone: "blue",
+    path: "/academics",
   },
   {
     title: "Faculty Hub",

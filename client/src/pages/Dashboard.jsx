@@ -4,7 +4,6 @@ import { useAuth } from "../context/AuthContext";
 import api from "../api/axiosInstance";
 import TiltCard from "../components/TiltCard";
 import {
-  Shield,
   Users,
   Calendar,
   BookOpen,
@@ -57,9 +56,10 @@ const roleConfig = {
       },
       {
         title: "Study Materials",
-        desc: "Download branch & semester resources",
+        desc: "Download branch & semester AKTU notes & PYQs",
         icon: BookOpen,
         tone: "blue",
+        path: "/academics",
       },
       {
         title: "Achievements",
@@ -83,9 +83,10 @@ const roleConfig = {
       },
       {
         title: "Upload Notes",
-        desc: "Share PDFs & study guides with students",
+        desc: "Share PDFs, PYQs & study guides with students",
         icon: BookOpen,
         tone: "blue",
+        path: "/academics",
       },
       {
         title: "Campus Events",
@@ -130,11 +131,11 @@ const roleConfig = {
         path: "/notices",
       },
       {
-        title: "Event Highlights",
-        desc: "Showcase past event winners & photos",
-        icon: CheckCircle2,
+        title: "Academic Hub",
+        desc: "Browse semester notes, PYQs & AKTU resources",
+        icon: BookOpen,
         tone: "red",
-        path: "/clubs",
+        path: "/academics",
       },
     ],
   },
@@ -165,10 +166,11 @@ const roleConfig = {
         path: "/notices",
       },
       {
-        title: "Achievement Moderation",
-        desc: "Verify student achievement submissions",
-        icon: Award,
+        title: "Academic Hub",
+        desc: "Manage & feature AKTU study materials & notes",
+        icon: BookOpen,
         tone: "red",
+        path: "/academics",
       },
     ],
   },
@@ -200,10 +202,17 @@ const roleConfig = {
         path: "/notices",
       },
       {
+        title: "Academic Hub",
+        desc: "Oversee & feature AKTU notes, PYQs & syllabus",
+        icon: BookOpen,
+        tone: "red",
+        path: "/academics",
+      },
+      {
         title: "BBD Campus Map",
         desc: "Inspect 3D campus blueprint & Utkarsh event zones",
         icon: MapPin,
-        tone: "red",
+        tone: "blue",
         path: "/map",
       },
     ],

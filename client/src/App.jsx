@@ -15,6 +15,7 @@ import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
 import CampusMap from "./pages/CampusMap";
 import Notices from "./pages/Notices";
+import AcademicHub from "./pages/AcademicHub";
 
 function App() {
   return (
@@ -55,6 +56,7 @@ function App() {
               <Route path="/events/:identifier" element={<EventDetail />} />
               <Route path="/map" element={<CampusMap />} />
               <Route path="/notices" element={<Notices />} />
+              <Route path="/academics" element={<AcademicHub />} />
               
             </Routes>
           </main>
