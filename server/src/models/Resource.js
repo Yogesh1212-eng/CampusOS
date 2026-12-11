@@ -4,7 +4,6 @@ const resourceSchema = new mongoose.Schema(
     {
         section: {
             type: String,
-            enum: ["Study Materials", "Time Table", "Results & Marks"],
             default: "Study Materials"
         },
         title: {
@@ -35,20 +34,8 @@ const resourceSchema = new mongoose.Schema(
         },
         materialType: {
             type: String,
-            enum: [
-                "Lecture Notes",
-                "AKTU PYQs",
-                "Quantum",
-                "AKTU PYQs / Quantum",
-                "Lab Manual",
-                "Syllabus",
-                "Assignment & Question Bank",
-                "Semester / Year Time Table",
-                "Quiz Result",
-                "CATE/CAPE Result (Internal Sessional)",
-                "PUT Marks"
-            ],
-            default: "Lecture Notes"
+            default: "Lecture Notes",
+            trim: true
         },
         fileUrl: {
             type: String,
