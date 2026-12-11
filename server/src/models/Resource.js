@@ -9,12 +9,12 @@ const resourceSchema = new mongoose.Schema(
         },
         title: {
             type: String,
-            required: [true, "Resource title is required"],
+            required: [true, "Title is required"],
             trim: true
         },
         subjectName: {
             type: String,
-            default: "General / All Subjects",
+            default: "General Subject",
             trim: true
         },
         subjectCode: {
@@ -25,53 +25,34 @@ const resourceSchema = new mongoose.Schema(
         },
         branch: {
             type: String,
-            enum: [
-                "All Branches",
-                "First Year (Common)",
-                "CSE",
-                "AI & ML",
-                "IT",
-                "ECE",
-                "EE",
-                "ME",
-                "Civil",
-                "MBA / MCA"
-            ],
-            default: "CSE"
+            default: "CSE",
+            trim: true
         },
         semester: {
             type: String,
-            enum: [
-                "All",
-                "1st Sem",
-                "2nd Sem",
-                "3rd Sem",
-                "4th Sem",
-                "5th Sem",
-                "6th Sem",
-                "7th Sem",
-                "8th Sem"
-            ],
-            default: "All"
+            default: "All",
+            trim: true
         },
         materialType: {
             type: String,
             enum: [
                 "Lecture Notes",
+                "AKTU PYQs",
+                "Quantum",
                 "AKTU PYQs / Quantum",
                 "Lab Manual",
                 "Syllabus",
                 "Assignment & Question Bank",
                 "Semester / Year Time Table",
                 "Quiz Result",
-                "CAT Result (Internal Sessional)",
+                "CATE/CAPE Result (Internal Sessional)",
                 "PUT Marks"
             ],
             default: "Lecture Notes"
         },
         fileUrl: {
             type: String,
-            required: [true, "File upload or resource URL is required"],
+            required: [true, "File or Drive link is required"],
             trim: true
         },
         fileName: {
@@ -84,27 +65,25 @@ const resourceSchema = new mongoose.Schema(
             default: "",
             trim: true
         },
+        downloadsCount: {
+            type: Number,
+            default: 0
+        },
         isFeatured: {
             type: Boolean,
             default: false
         },
-        downloadsCount: {
-            type: Number,
-            default: 0
+        isActive: {
+            type: Boolean,
+            default: true
         },
         uploadedBy: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             required: true
-        },
-        isActive: {
-            type: Boolean,
-            default: true
         }
     },
-    {
-        timestamps: true
-    }
+    { timestamps: true }
 );
 
 module.exports = mongoose.model("Resource", resourceSchema);
