@@ -194,8 +194,7 @@ const upsertFacultyProfile = async (req, res) => {
         }
 
         if (req.file) {
-            const baseUrl = `${req.protocol}://${req.get("host")}`;
-            updateFields.photoUrl = `${baseUrl}/uploads/faculty/${req.file.filename}`;
+            updateFields.photoUrl = `/uploads/faculty/${req.file.filename}`;
         } else if (removePhoto === true || removePhoto === "true") {
             updateFields.photoUrl = "";
         }

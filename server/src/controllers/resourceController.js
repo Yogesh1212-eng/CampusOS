@@ -87,10 +87,9 @@ const createResource = async (req, res) => {
         let resolvedFileUrl = (fileUrl || "").trim();
         let resolvedFileName = "";
 
-        // If user uploaded a file from their computer via multipart/form-data
+        // Store environment-independent relative path for uploaded files
         if (req.file) {
-            const baseUrl = `${req.protocol}://${req.get("host")}`;
-            resolvedFileUrl = `${baseUrl}/uploads/academics/${req.file.filename}`;
+            resolvedFileUrl = `/uploads/academics/${req.file.filename}`;
             resolvedFileName = req.file.originalname;
         }
 
@@ -198,8 +197,7 @@ const updateResource = async (req, res) => {
         if (description !== undefined) resource.description = description.trim();
 
         if (req.file) {
-            const baseUrl = `${req.protocol}://${req.get("host")}`;
-            resource.fileUrl = `${baseUrl}/uploads/academics/${req.file.filename}`;
+            resource.fileUrl = `/uploads/academics/${req.file.filename}`;
             resource.fileName = req.file.originalname;
         } else if (fileUrl !== undefined && fileUrl.trim()) {
             resource.fileUrl = fileUrl.trim();
