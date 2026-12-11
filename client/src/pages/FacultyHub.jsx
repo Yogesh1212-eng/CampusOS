@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import api from "../api/axiosInstance";
 import { useAuth } from "../context/AuthContext";
 import TiltCard from "../components/TiltCard";
+import { resolveMediaUrl } from "../utils/mediaUrl";
 import {
   GraduationCap,
   Search,
@@ -131,7 +132,7 @@ const FacultyHub = () => {
   const openEditModal = (fac) => {
     setHoveredPhotoId(null);
     setPhotoFile(null);
-    setPhotoPreview(fac.photoUrl || "");
+    setPhotoPreview(resolveMediaUrl(fac.photoUrl));
     setRemovePhoto(false);
     setFormData({
       userId: fac._id,
@@ -342,8 +343,9 @@ const FacultyHub = () => {
             const isLeadership = fac.rank <= 4;
             const isRed = isLeadership || idx % 2 === 1;
             const editable = canEditFaculty(fac);
+            const photoSrc = resolveMediaUrl(fac.photoUrl);
             const isPhotoHovered =
-              Boolean(fac.photoUrl) && hoveredPhotoId === fac._id;
+              Boolean(photoSrc) && hoveredPhotoId === fac._id;
 
             return (
               <TiltCard
@@ -354,7 +356,7 @@ const FacultyHub = () => {
                 } relative overflow-hidden rounded-3xl p-6 flex flex-col justify-between gap-4 animate-fade-up`}
               >
                 {/* FULL-CARD PHOTO OVERLAY (pointer-events-none so moving mouse off the photo box immediately restores the card) */}
-                {fac.photoUrl && (
+                {photoSrc && (
                   <div
                     className={`absolute inset-0 z-20 pointer-events-none transition-all duration-300 ease-out ${
                       isPhotoHovered
@@ -363,7 +365,7 @@ const FacultyHub = () => {
                     }`}
                   >
                     <img
-                      src={fac.photoUrl}
+                      src={photoSrc}
                       alt={fac.name}
                       className="w-full h-full object-cover object-top bg-white"
                     />
@@ -390,19 +392,19 @@ const FacultyHub = () => {
                   {/* Top Row: Portrait Photo Box + Name + Position + Edit Button */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-4 min-w-0">
-                      {fac.photoUrl ? (
+                      {photoSrc ? (
                         <div
                           onMouseEnter={() => setHoveredPhotoId(fac._id)}
                           onMouseLeave={() => setHoveredPhotoId(null)}
                           onClick={() => {
                             setHoveredPhotoId(null);
-                            setLightboxFaculty(fac);
+                            setLightboxFaculty({ ...fac, photoUrl: photoSrc });
                           }}
                           title="Hover to expand • Click for full view"
                           className="relative z-30 w-24 h-24 rounded-2xl overflow-hidden border-2 border-white shadow-lg shrink-0 bg-white cursor-zoom-in"
                         >
                           <img
-                            src={fac.photoUrl}
+                            src={photoSrc}
                             alt={fac.name}
                             className="w-full h-full object-cover object-top"
                           />
@@ -525,7 +527,7 @@ const FacultyHub = () => {
 
             <div className="bg-slate-900 max-h-[70vh] flex items-center justify-center overflow-hidden">
               <img
-                src={lightboxFaculty.photoUrl}
+                src={resolveMediaUrl(lightboxFaculty.photoUrl)}
                 alt={lightboxFaculty.name}
                 className="w-full h-full max-h-[70vh] object-contain"
               />

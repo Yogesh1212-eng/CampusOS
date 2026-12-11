@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import api from "../api/axiosInstance";
 import { useAuth } from "../context/AuthContext";
 import TiltCard from "../components/TiltCard";
+import { resolveMediaUrl } from "../utils/mediaUrl";
 import {
   BookOpen,
   Search,
@@ -495,6 +496,7 @@ const AcademicHub = () => {
           {resources.map((item, idx) => {
             const canEdit = canModifyResource(item);
             const isFeatured = Boolean(item.isFeatured);
+            const resolvedUrl = resolveMediaUrl(item.fileUrl);
 
             return (
               <TiltCard
@@ -575,7 +577,7 @@ const AcademicHub = () => {
 
                   <div className="flex items-center justify-between gap-2">
                     <a
-                      href={item.fileUrl}
+                      href={resolvedUrl}
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => handleOpenResource(item)}
