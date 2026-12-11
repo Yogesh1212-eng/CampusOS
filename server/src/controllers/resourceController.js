@@ -1,6 +1,5 @@
 const Resource = require("../models/Resource");
 
-// Semester ascending order helper: 1st Sem -> 2nd Sem -> ... -> 8th Sem -> All
 const getSemesterRank = (semester = "") => {
     const s = semester.toLowerCase().trim();
     if (s.startsWith("1st")) return 1;
@@ -15,7 +14,7 @@ const getSemesterRank = (semester = "") => {
 };
 
 // ========================================
-// GET ALL ACADEMIC RESOURCES (WITH SEMESTER HIERARCHY & FILTERS)
+// GET ALL ACADEMIC RESOURCES
 // ========================================
 const getAllResources = async (req, res) => {
     try {
@@ -56,6 +55,7 @@ const getAllResources = async (req, res) => {
                 { title: { $regex: search.trim(), $options: "i" } },
                 { subjectName: { $regex: search.trim(), $options: "i" } },
                 { subjectCode: { $regex: search.trim(), $options: "i" } },
+                { examSession: { $regex: search.trim(), $options: "i" } },
                 { description: { $regex: search.trim(), $options: "i" } }
             ];
         }
@@ -65,7 +65,6 @@ const getAllResources = async (req, res) => {
             "name email role"
         );
 
-        // Sort strictly: Pinned first -> 1st Sem to 8th Sem ascending -> Latest upload
         resources.sort((a, b) => {
             if (Boolean(a.isFeatured) !== Boolean(b.isFeatured)) {
                 return a.isFeatured ? -1 : 1;
@@ -90,7 +89,7 @@ const getAllResources = async (req, res) => {
 };
 
 // ========================================
-// CREATE ACADEMIC RESOURCE (LOCAL FILE OR DRIVE LINK)
+// CREATE ACADEMIC RESOURCE
 // ========================================
 const createResource = async (req, res) => {
     try {
@@ -107,6 +106,7 @@ const createResource = async (req, res) => {
             title,
             subjectName,
             subjectCode,
+            examSession,
             branch,
             semester,
             materialType,
@@ -146,6 +146,7 @@ const createResource = async (req, res) => {
             title: title.trim(),
             subjectName: (subjectName || defaultSubject).trim(),
             subjectCode: (subjectCode || "").trim().toUpperCase(),
+            examSession: (examSession || "").trim(),
             branch: branch || "CSE",
             semester: semester || "1st Sem",
             materialType: (materialType || "Lecture Notes").trim(),
@@ -210,6 +211,7 @@ const updateResource = async (req, res) => {
             title,
             subjectName,
             subjectCode,
+            examSession,
             branch,
             semester,
             materialType,
@@ -223,6 +225,7 @@ const updateResource = async (req, res) => {
         if (subjectName !== undefined) resource.subjectName = subjectName.trim();
         if (subjectCode !== undefined)
             resource.subjectCode = subjectCode.trim().toUpperCase();
+        if (examSession !== undefined) resource.examSession = examSession.trim();
         if (branch !== undefined) resource.branch = branch;
         if (semester !== undefined) resource.semester = semester;
         if (materialType !== undefined) resource.materialType = materialType.trim();

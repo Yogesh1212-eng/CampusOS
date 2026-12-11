@@ -23,6 +23,11 @@ const resourceSchema = new mongoose.Schema(
             trim: true,
             uppercase: true
         },
+        examSession: {
+            type: String,
+            default: "",
+            trim: true
+        },
         branch: {
             type: String,
             default: "CSE",
@@ -30,7 +35,7 @@ const resourceSchema = new mongoose.Schema(
         },
         semester: {
             type: String,
-            default: "All",
+            default: "1st Sem",
             trim: true
         },
         materialType: {
