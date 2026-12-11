@@ -87,6 +87,11 @@ const semesters = [
   "8th Sem",
 ];
 
+const getSemesterOrder = (sem = "") => {
+  const idx = semesters.indexOf(sem);
+  return idx > 0 ? idx : 99;
+};
+
 const AcademicHub = () => {
   const { user, isAuthenticated } = useAuth();
   const [resources, setResources] = useState([]);
@@ -109,7 +114,7 @@ const AcademicHub = () => {
     subjectName: "",
     subjectCode: "",
     branch: "CSE",
-    semester: "5th Sem",
+    semester: "1st Sem",
     materialType: "Lecture Notes",
     fileUrl: "",
     description: "",
@@ -140,33 +145,23 @@ const AcademicHub = () => {
       params.append("section", activeSection);
       if (selectedBranch !== "All") params.append("branch", selectedBranch);
       if (selectedSemester !== "All") params.append("semester", selectedSemester);
-      if (
-        selectedType !== "All" &&
-        selectedType !== "AKTU PYQs" &&
-        selectedType !== "Quantum"
-      ) {
-        params.append("materialType", selectedType);
-      }
+      if (selectedType !== "All") params.append("materialType", selectedType);
       if (searchQuery.trim()) params.append("search", searchQuery.trim());
 
       const res = await api.get(`/resources?${params.toString()}`);
       if (res.data?.success) {
-        let fetched = res.data.resources || [];
+        const fetched = [...(res.data.resources || [])];
 
-        // Match both new split categories ("AKTU PYQs" / "Quantum") and legacy combined items
-        if (selectedType === "AKTU PYQs") {
-          fetched = fetched.filter(
-            (r) =>
-              r.materialType === "AKTU PYQs" ||
-              r.materialType === "AKTU PYQs / Quantum"
-          );
-        } else if (selectedType === "Quantum") {
-          fetched = fetched.filter(
-            (r) =>
-              r.materialType === "Quantum" ||
-              r.materialType === "AKTU PYQs / Quantum"
-          );
-        }
+        // Enforce strict ascending semester hierarchy: 1st Sem -> 2nd Sem -> ... -> 8th Sem
+        fetched.sort((a, b) => {
+          if (Boolean(a.isFeatured) !== Boolean(b.isFeatured)) {
+            return a.isFeatured ? -1 : 1;
+          }
+          const semDiff =
+            getSemesterOrder(a.semester) - getSemesterOrder(b.semester);
+          if (semDiff !== 0) return semDiff;
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        });
 
         setResources(fetched);
       }
@@ -209,7 +204,7 @@ const AcademicHub = () => {
       subjectName: "",
       subjectCode: "",
       branch: "CSE",
-      semester: "5th Sem",
+      semester: "1st Sem",
       materialType: getDefaultTypeForSection(activeSection),
       fileUrl: "",
       description: "",
@@ -234,7 +229,7 @@ const AcademicHub = () => {
       subjectName: item.subjectName || "",
       subjectCode: item.subjectCode || "",
       branch: item.branch || "CSE",
-      semester: item.semester || "All",
+      semester: item.semester || "1st Sem",
       materialType: normalizedType,
       fileUrl: item.fileUrl || "",
       description: item.description || "",
@@ -368,8 +363,8 @@ const AcademicHub = () => {
             Academic <span className="text-[#1d63ff]">Hub</span>
           </h1>
           <p className="text-sm text-[#475569] mt-1.5 max-w-2xl">
-            Access AKTU lecture notes, PYQs & Quantum series, combined semester
-            class time tables, and official Quiz, CAT (Internal Sessional) &
+            Access AKTU lecture notes, PYQs & Quantum series (sorted 1st to
+            8th Semester), combined class time tables, and official Quiz, CAT &
             PUT result sheets.
           </p>
         </div>
@@ -472,7 +467,7 @@ const AcademicHub = () => {
             >
               {semesters.map((s) => (
                 <option key={s} value={s}>
-                  {s === "All" ? "All Semesters" : s}
+                  {s === "All" ? "All Semesters (1st – 8th)" : s}
                 </option>
               ))}
             </select>
@@ -797,11 +792,14 @@ const AcademicHub = () => {
                     }
                     className="w-full px-3 py-2.5 rounded-xl glass-input text-xs font-bold"
                   >
-                    {semesters.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
+                    {semesters
+                      .filter((s) => s !== "All")
+                      .map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
+                    <option value="All">All Semesters</option>
                   </select>
                 </div>
 
