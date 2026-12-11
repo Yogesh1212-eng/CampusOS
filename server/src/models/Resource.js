@@ -4,7 +4,8 @@ const resourceSchema = new mongoose.Schema(
     {
         section: {
             type: String,
-            default: "Study Materials"
+            default: "Study Materials",
+            trim: true
         },
         title: {
             type: String,

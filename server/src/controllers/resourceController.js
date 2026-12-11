@@ -1,7 +1,21 @@
 const Resource = require("../models/Resource");
 
+// Semester ascending order helper: 1st Sem -> 2nd Sem -> ... -> 8th Sem -> All
+const getSemesterRank = (semester = "") => {
+    const s = semester.toLowerCase().trim();
+    if (s.startsWith("1st")) return 1;
+    if (s.startsWith("2nd")) return 2;
+    if (s.startsWith("3rd")) return 3;
+    if (s.startsWith("4th")) return 4;
+    if (s.startsWith("5th")) return 5;
+    if (s.startsWith("6th")) return 6;
+    if (s.startsWith("7th")) return 7;
+    if (s.startsWith("8th")) return 8;
+    return 9;
+};
+
 // ========================================
-// GET ALL ACADEMIC RESOURCES (WITH SECTION & FILTERS)
+// GET ALL ACADEMIC RESOURCES (WITH SEMESTER HIERARCHY & FILTERS)
 // ========================================
 const getAllResources = async (req, res) => {
     try {
@@ -28,7 +42,13 @@ const getAllResources = async (req, res) => {
         }
 
         if (materialType && materialType !== "All") {
-            filter.materialType = materialType;
+            if (materialType === "AKTU PYQs") {
+                filter.materialType = { $in: ["AKTU PYQs", "AKTU PYQs / Quantum"] };
+            } else if (materialType === "Quantum") {
+                filter.materialType = { $in: ["Quantum", "AKTU PYQs / Quantum"] };
+            } else {
+                filter.materialType = materialType;
+            }
         }
 
         if (search.trim()) {
@@ -40,9 +60,20 @@ const getAllResources = async (req, res) => {
             ];
         }
 
-        const resources = await Resource.find(filter)
-            .populate("uploadedBy", "name email role")
-            .sort({ isFeatured: -1, createdAt: -1 });
+        const resources = await Resource.find(filter).populate(
+            "uploadedBy",
+            "name email role"
+        );
+
+        // Sort strictly: Pinned first -> 1st Sem to 8th Sem ascending -> Latest upload
+        resources.sort((a, b) => {
+            if (Boolean(a.isFeatured) !== Boolean(b.isFeatured)) {
+                return a.isFeatured ? -1 : 1;
+            }
+            const semDiff = getSemesterRank(a.semester) - getSemesterRank(b.semester);
+            if (semDiff !== 0) return semDiff;
+            return new Date(b.createdAt) - new Date(a.createdAt);
+        });
 
         return res.status(200).json({
             success: true,
@@ -53,7 +84,7 @@ const getAllResources = async (req, res) => {
         console.error("Get Resources Error:", error);
         return res.status(500).json({
             success: false,
-            message: "Server error while fetching academic resources"
+            message: error.message || "Server error while fetching academic resources"
         });
     }
 };
@@ -87,7 +118,6 @@ const createResource = async (req, res) => {
         let resolvedFileUrl = (fileUrl || "").trim();
         let resolvedFileName = "";
 
-        // Store environment-independent relative path for uploaded files
         if (req.file) {
             resolvedFileUrl = `/uploads/academics/${req.file.filename}`;
             resolvedFileName = req.file.originalname;
@@ -117,12 +147,14 @@ const createResource = async (req, res) => {
             subjectName: (subjectName || defaultSubject).trim(),
             subjectCode: (subjectCode || "").trim().toUpperCase(),
             branch: branch || "CSE",
-            semester: semester || "All",
-            materialType: materialType || "Lecture Notes",
+            semester: semester || "1st Sem",
+            materialType: (materialType || "Lecture Notes").trim(),
             fileUrl: resolvedFileUrl,
             fileName: resolvedFileName,
             description: (description || "").trim(),
-            isFeatured: isSystemAdmin ? Boolean(isFeatured === true || isFeatured === "true") : false,
+            isFeatured: isSystemAdmin
+                ? Boolean(isFeatured === true || isFeatured === "true")
+                : false,
             uploadedBy: currentUserId
         });
 
@@ -140,7 +172,7 @@ const createResource = async (req, res) => {
         console.error("Create Resource Error:", error);
         return res.status(500).json({
             success: false,
-            message: "Server error while uploading resource"
+            message: error.message || "Server error while uploading resource"
         });
     }
 };
@@ -193,7 +225,7 @@ const updateResource = async (req, res) => {
             resource.subjectCode = subjectCode.trim().toUpperCase();
         if (branch !== undefined) resource.branch = branch;
         if (semester !== undefined) resource.semester = semester;
-        if (materialType !== undefined) resource.materialType = materialType;
+        if (materialType !== undefined) resource.materialType = materialType.trim();
         if (description !== undefined) resource.description = description.trim();
 
         if (req.file) {
@@ -204,7 +236,9 @@ const updateResource = async (req, res) => {
         }
 
         if (isFeatured !== undefined && isSystemAdmin) {
-            resource.isFeatured = Boolean(isFeatured === true || isFeatured === "true");
+            resource.isFeatured = Boolean(
+                isFeatured === true || isFeatured === "true"
+            );
         }
 
         await resource.save();
@@ -223,7 +257,7 @@ const updateResource = async (req, res) => {
         console.error("Update Resource Error:", error);
         return res.status(500).json({
             success: false,
-            message: "Server error while updating resource"
+            message: error.message || "Server error while updating resource"
         });
     }
 };
