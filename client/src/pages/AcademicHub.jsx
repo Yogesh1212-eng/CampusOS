@@ -33,7 +33,8 @@ const hubSections = [
     types: [
       "All",
       "Lecture Notes",
-      "AKTU PYQs / Quantum",
+      "AKTU PYQs",
+      "Quantum",
       "Lab Manual",
       "Syllabus",
       "Assignment & Question Bank",
@@ -139,12 +140,35 @@ const AcademicHub = () => {
       params.append("section", activeSection);
       if (selectedBranch !== "All") params.append("branch", selectedBranch);
       if (selectedSemester !== "All") params.append("semester", selectedSemester);
-      if (selectedType !== "All") params.append("materialType", selectedType);
+      if (
+        selectedType !== "All" &&
+        selectedType !== "AKTU PYQs" &&
+        selectedType !== "Quantum"
+      ) {
+        params.append("materialType", selectedType);
+      }
       if (searchQuery.trim()) params.append("search", searchQuery.trim());
 
       const res = await api.get(`/resources?${params.toString()}`);
       if (res.data?.success) {
-        setResources(res.data.resources || []);
+        let fetched = res.data.resources || [];
+
+        // Match both new split categories ("AKTU PYQs" / "Quantum") and legacy combined items
+        if (selectedType === "AKTU PYQs") {
+          fetched = fetched.filter(
+            (r) =>
+              r.materialType === "AKTU PYQs" ||
+              r.materialType === "AKTU PYQs / Quantum"
+          );
+        } else if (selectedType === "Quantum") {
+          fetched = fetched.filter(
+            (r) =>
+              r.materialType === "Quantum" ||
+              r.materialType === "AKTU PYQs / Quantum"
+          );
+        }
+
+        setResources(fetched);
       }
     } catch (err) {
       console.error("Failed to fetch academic resources:", err);
@@ -199,6 +223,11 @@ const AcademicHub = () => {
     setEditingResource(item);
     setUploadMode(item.fileName ? "file" : "link");
     setSelectedFile(null);
+    const normalizedType =
+      item.materialType === "AKTU PYQs / Quantum"
+        ? "AKTU PYQs"
+        : item.materialType || getDefaultTypeForSection(activeSection);
+
     setFormData({
       section: item.section || activeSection,
       title: item.title || "",
@@ -206,7 +235,7 @@ const AcademicHub = () => {
       subjectCode: item.subjectCode || "",
       branch: item.branch || "CSE",
       semester: item.semester || "All",
-      materialType: item.materialType || getDefaultTypeForSection(activeSection),
+      materialType: normalizedType,
       fileUrl: item.fileUrl || "",
       description: item.description || "",
       isFeatured: Boolean(item.isFeatured),
@@ -339,9 +368,9 @@ const AcademicHub = () => {
             Academic <span className="text-[#1d63ff]">Hub</span>
           </h1>
           <p className="text-sm text-[#475569] mt-1.5 max-w-2xl">
-            Access AKTU lecture notes & PYQs, combined semester class time
-            tables, and official Quiz, CAT (Internal Sessional) & PUT result
-            sheets.
+            Access AKTU lecture notes, PYQs & Quantum series, combined semester
+            class time tables, and official Quiz, CAT (Internal Sessional) &
+            PUT result sheets.
           </p>
         </div>
 
@@ -390,7 +419,7 @@ const AcademicHub = () => {
                   }`}
                 >
                   {sec.id === "Study Materials"
-                    ? "Notes, Quantum, Lab Manuals & Syllabus"
+                    ? "Notes, PYQs, Quantum, Lab Manuals & Syllabus"
                     : sec.id === "Time Table"
                     ? "Combined Semester & Year Schedules"
                     : "Quiz, CAT Sessional & PUT Marks Sheets"}
@@ -415,7 +444,7 @@ const AcademicHub = () => {
                   ? "Search 3rd Year Time Table, Odd Sem 2026 Schedule..."
                   : activeSection === "Results & Marks"
                   ? "Search CAT-1 Result, Quiz Marks, PUT Result..."
-                  : "Search by subject, AKTU code (e.g. BCS501), unit notes..."
+                  : "Search by subject, AKTU code (e.g. BCS501), Quantum, PYQs..."
               }
               className="w-full pl-10 pr-4 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
             />
@@ -688,7 +717,7 @@ const AcademicHub = () => {
                       ? "e.g., B.Tech 3rd Year Odd Semester Class Time Table 2026"
                       : formData.section === "Results & Marks"
                       ? "e.g., CSE 5th Sem CAT-1 Sessional Result Sheet"
-                      : "e.g., Unit 1–5 Complete DBMS Lecture Notes & PYQs"
+                      : "e.g., Unit 1–5 Complete DBMS Lecture Notes / Quantum"
                   }
                   className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
                 />
